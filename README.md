@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This analysis provides a detailed exploration of Spotify music data, examining various audio features, popularity patterns, and musical characteristics across different genres and artists. The dataset contains information about tracks, artists, and albums with comprehensive audio feature data.
+This analysis of ~2500 rows out of 114000 rows provides a detailed exploration of Spotify music data, examining various audio features, popularity patterns, and musical characteristics across different genres and artists. The dataset contains information about tracks, artists, and albums with comprehensive audio feature data.
 
 ## Table of Contents
 
@@ -21,7 +21,6 @@ This analysis provides a detailed exploration of Spotify music data, examining v
 13. [Instrumental Content Analysis](#instrumental-analysis)
 14. [Key Findings and Insights](#insights)
 
----
 
 ## 1. Data Loading and Initial Exploration {#data-loading}
 
@@ -51,7 +50,6 @@ Albums = pd.read_excel('./Spotify(cleaned).xlsx', sheet_name='Albums')
 - **Artists**: Artist information linked to tracks
 - **Albums**: Album information and metadata
 
----
 
 ## 2. Dataset Overview {#dataset-overview}
 
@@ -77,7 +75,6 @@ Tracks.info()
 - **Technical Features**: loudness, tempo, key, mode, time_signature
 - **Content Features**: explicit, track_genre
 
----
 
 ## 3. Basic Statistics {#basic-statistics}
 
@@ -93,7 +90,7 @@ print(f'Average duration of song {round(Tracks["duration_min"].mean(),2)} mins')
 - Album diversity in the dataset
 - Average song duration provides insight into typical track length patterns
 
----
+
 
 ## 4. Track Duration Analysis {#duration-analysis}
 
@@ -111,12 +108,12 @@ plt.show()
 - Identify common duration patterns in modern music
 - Detect outliers (very short or very long tracks)
 
-**Insights Expected**:
+**Insights**:
 - Most songs likely fall between 2.5-4.5 minutes
 - Distribution shape indicates music industry standards
 - Outliers may represent intros, outros, or experimental pieces
 
----
+
 
 ## 5. Popularity Analysis {#popularity-analysis}
 
@@ -142,7 +139,6 @@ Top_5_artists.sort_values(ascending=True).plot(kind='barh', xlim=min(Top_5_artis
 - Understand popularity distribution across artists
 - Analyze which artists consistently produce popular content
 
----
 
 ## 6. Genre Analysis {#genre-analysis}
 
@@ -165,7 +161,6 @@ plt.show()
 
 **Visual Enhancement**: Uses viridis colormap for better visual distinction between genres
 
----
 
 ## 7. Audio Features Correlation Analysis {#correlation-analysis}
 
@@ -187,7 +182,6 @@ plt.title('Correlation between features')
 - Acousticness and energy may be negatively correlated
 - Valence and danceability might show positive correlation
 
----
 
 ## 8. Popular vs Unpopular Songs Analysis {#popular-vs-unpopular}
 
@@ -204,9 +198,8 @@ values = [
     popular_data['instrumentalness'].mean(),
     popular_data['energy'].mean(),
     popular_data['speechiness'].mean(),
-    popular_data['acousticness'].mean()
-]
-labels = ['danceability', 'instrumentalness', 'energy', 'speechiness', 'acousticness']
+    popular_data['acousticness'].mean()]
+labels = ['danceability','instrumentalness', 'energy', 'speechiness','acousticness']
 num_vars = len(labels)
 
 angles = np.linspace(0, 2 * np.pi, num_vars, endpoint=False).tolist()
@@ -216,7 +209,8 @@ angles += angles[:1]
 fig, ax = plt.subplots(figsize=(4, 4), subplot_kw=dict(polar=True))
 ax.plot(angles, values, 'o-', linewidth=2)
 ax.fill(angles, values, alpha=0.25)
-ax.set_thetagrids(np.degrees(angles[:-1]), labels)
+ax.set_xticks(angles[:-1])
+ax.set_xticklabels(labels)
 plt.title('Popular Songs')
 ax.grid(True)
 plt.show()
@@ -230,9 +224,22 @@ values = [
     unpopular_data['instrumentalness'].mean(),
     unpopular_data['energy'].mean(),
     unpopular_data['speechiness'].mean(),
-    unpopular_data['acousticness'].mean()
-]
-# [Same radar chart code structure as popular songs]
+    unpopular_data['acousticness'].mean()]
+labels = ['danceability','instrumentalness', 'energy', 'speechiness','acousticness']
+num_vars = len(labels)
+
+angles = np.linspace(0, 2 * np.pi, num_vars, endpoint=False).tolist()
+values += values[:1]  
+angles += angles[:1] 
+
+fig, ax = plt.subplots(figsize=(4, 4), subplot_kw=dict(polar=True))
+ax.plot(angles, values, 'o-', linewidth=2)
+ax.fill(angles, values, alpha=0.25)
+ax.set_xticks(angles[:-1])
+ax.set_xticklabels(labels)
+plt.title('UnPopular Songs')
+ax.grid(True)
+plt.show()
 ```
 
 **Analysis Purpose**:
@@ -245,7 +252,6 @@ values = [
 - Instrumental content might be lower in popular tracks
 - Speechiness patterns may differ between groups
 
----
 
 ## 9. Musical Key and Mode Analysis {#key-mode-analysis}
 
@@ -268,7 +274,6 @@ plt.show()
 - 0: C, 1: C#/Db, 2: D, 3: D#/Eb, 4: E, 5: F
 - 6: F#/Gb, 7: G, 8: G#/Ab, 9: A, 10: A#/Bb, 11: B
 
----
 
 ## 10. Audio Features Distribution Analysis {#features-distribution}
 
@@ -305,7 +310,6 @@ plt.show()
 - Tempo typically measured in beats per minute (BPM)
 - Loudness measured in decibels (dB), typically negative values
 
----
 
 ## 11. Music Information Retrieval (MIR) Analysis {#mir-analysis}
 
@@ -350,7 +354,6 @@ plt.show()
 - Identify patterns that may predict song success
 - Understand feature interactions in multi-dimensional space
 
----
 
 ## 12. Explicit Content Analysis {#explicit-analysis}
 
@@ -370,7 +373,6 @@ plt.show()
 - Understand market preferences regarding content ratings
 - Analyze potential demographic or platform-specific patterns
 
----
 
 ## 13. Instrumental Content Analysis {#instrumental-analysis}
 
@@ -409,7 +411,6 @@ plt.xlabel('# counts')
 - **Mostly instrumental** (0.50-0.80): Predominantly instrumental
 - **Instrumental** (>0.80): Almost entirely instrumental
 
----
 
 ## 14. Key Findings and Insights {#insights}
 
@@ -440,7 +441,6 @@ plt.xlabel('# counts')
 4. **Cross-Genre Analysis**: Compare feature patterns across genres
 5. **Regional Preferences**: Analyze geographic variation in preferences
 
----
 
 ## Technical Notes
 
